@@ -53,6 +53,15 @@ begin
   end if;
 
   begin
+    perform SCHEMA_TEST.haccp_registra_produzione(
+      jsonb_set(registrazione, '{data,Revisione ricetta}', '2')
+    );
+    raise exception 'Produzione accettata con revisione diversa';
+  exception when invalid_parameter_value then
+    if sqlerrm not like 'Revisione%' then raise; end if;
+  end;
+
+  begin
     perform SCHEMA_TEST.haccp_registra_produzione(registrazione);
     raise exception 'Annullamento della transazione di prova' using errcode='P0086';
   exception when sqlstate 'P0086' then null;
