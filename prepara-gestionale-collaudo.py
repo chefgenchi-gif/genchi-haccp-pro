@@ -20,6 +20,7 @@ source = substitute(
 )
 source = substitute(source, "'fg-haccp-auth'", "'fg-haccp-auth-collaudo'", 4)
 source = substitute(source, "'fg-haccp-remember'", "'fg-haccp-remember-collaudo'", 2)
+source = substitute(source, "'fg_haccp_logo'", "'fg_haccp_logo_collaudo'")
 source = substitute(
     source,
     "const archivioFoto=()=>client.storage.from('haccp-foto-ricette');",
