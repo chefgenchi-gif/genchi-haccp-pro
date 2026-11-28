@@ -7,3 +7,7 @@
 - Lo storico ha mostrato un solo avviso, con 4 kg prelevati e 1 kg residuo.
 
 Le due transazioni osservate sono risultate sequenziali. Per dimostrare la concorrenza su Supabase serve un canale che consenta due connessioni contemporanee. Il salvataggio e la riapertura dei registri sull’iPad restano da verificare.
+
+## Accesso dall’app di collaudo
+
+Il 28 novembre 2026 una richiesta di sola lettura con `Accept-Profile: fg_collaudo_haccp` e `limit=0` ha restituito `PGRST106`. L’API del progetto espone `public` e `graphql_public`. Per il test dei quattro registri serve rendere raggiungibile lo schema isolato con accesso autenticato. Nessuna configurazione API è stata modificata durante la verifica.
