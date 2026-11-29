@@ -25,6 +25,19 @@ begin
      or (select count(*) from fg_collaudo_haccp.haccp_archive where record_id like 'FG-COLLAUDO-STORICO-%') <> 4 then
     raise exception 'Rilettura dei quattro registri incompleta';
   end if;
+  if exists (
+    select 1 from (values
+      ('FG-COLLAUDO-STORICO-T','Temperature','Temperatura rilevata °C','3'),
+      ('FG-COLLAUDO-STORICO-A','Abbattimento positivo','Lotto interno','LOTTO-FITTIZIO'),
+      ('FG-COLLAUDO-STORICO-C','Conservazione refrigerata','Ubicazione','Cella di prova'),
+      ('FG-COLLAUDO-STORICO-D','Registro fatture','Numero documento','DDT-FITTIZIO')
+    ) as atteso(id, modulo, campo, valore)
+    left join fg_collaudo_haccp.haccp_archive a on a.record_id = atteso.id
+    where a.module is distinct from atteso.modulo
+       or a.payload #>> array['data', atteso.campo] is distinct from atteso.valore
+  ) then
+    raise exception 'I registri riletti non corrispondono ai dati salvati';
+  end if;
 end $$;
 set local "request.jwt.claim.sub" = '00000000-0000-0000-0000-000000004209';
 do $$
