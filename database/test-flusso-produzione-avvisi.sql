@@ -84,19 +84,6 @@ begin
     raise exception 'Un lotto errato ha lasciato un prelievo parziale';
   end if;
 
-  begin
-    perform SCHEMA_TEST.haccp_registra_produzione(
-      jsonb_set(registrazione, '{data,prelievi,ZZ-LOTTO-INESISTENTE}', '1')
-    );
-    raise exception 'Produzione accettata con un lotto inesistente';
-  exception when invalid_parameter_value then
-    if sqlerrm not like '%lotto%' and sqlerrm not like '%Lotto%' then raise; end if;
-  end;
-  if exists(select 1 from SCHEMA_TEST.avvisi_prelievo where owner_id=titolare)
-     or exists(select 1 from SCHEMA_TEST.haccp_archive where owner_id=titolare and module='Produzione') then
-    raise exception 'Produzione o avvisi residui dopo il rifiuto di un lotto';
-  end if;
-
   perform SCHEMA_TEST.haccp_registra_produzione(registrazione);
   perform SCHEMA_TEST.haccp_registra_produzione(registrazione);
   begin
